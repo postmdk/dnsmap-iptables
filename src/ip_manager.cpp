@@ -64,7 +64,7 @@ void IPManager::parse_cidr(const string& cidr) {
 }
 
 bool IPManager::run_iptables(const vector<string>& args) {
-    vector<string> full_args = {"iptables", "-w", "-t", "nat"};
+    vector<string> full_args = {"iptables-legacy", "-w", "-t", "nat"};
     full_args.insert(full_args.end(), args.begin(), args.end());
 
     vector<char*> argv;
@@ -81,7 +81,7 @@ bool IPManager::run_iptables(const vector<string>& args) {
     }
 
     if (pid == 0) {
-        execvp("iptables", argv.data());
+        execvp("iptables-legacy", argv.data());
         _exit(127);
     }
 
@@ -101,7 +101,7 @@ string IPManager::exec_iptables_capture(const vector<string>& args) {
         return {};
     }
 
-    vector<string> full_args = {"iptables", "-w", "-t", "nat"};
+    vector<string> full_args = {"iptables-legacy", "-w", "-t", "nat"};
     full_args.insert(full_args.end(), args.begin(), args.end());
 
     vector<char*> argv;
@@ -127,7 +127,7 @@ string IPManager::exec_iptables_capture(const vector<string>& args) {
             dup2(devnull, STDERR_FILENO);
             if (devnull > STDERR_FILENO) close(devnull);
         }
-        execvp("iptables", argv.data());
+        execvp("iptables-legacy", argv.data());
         _exit(127);
     }
 
