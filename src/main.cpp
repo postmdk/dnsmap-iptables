@@ -10,6 +10,7 @@
 #include <syslog.h>
 #include <csignal>
 #include <sys/stat.h>
+#include <sys/time.h>
 #include <getopt.h>
 #include <cerrno>
 
